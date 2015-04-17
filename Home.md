@@ -1,0 +1,7 @@
+Welcome to the new home of Oryx. Oryx is an open-source plattform for creating and managing conceptual models. After development of the open-source version by the original development team has been stopped due to focussing on a commercial project, we have now migrated the project hosted at Google Code to GitHub. It will first be used as a basis for research prototypes. 
+
+Current roadmap:
+* Adjust to current versions of Java and Postgres
+* Create updated documentation
+* Implement some form of local login
+* Develop stencil-sets for ERMs
