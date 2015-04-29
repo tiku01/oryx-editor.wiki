@@ -1,8 +1,7 @@
-
-
+## Preparing the code-base
 After getting the source you will at least need to do following things:
-
-* Set database name, user and password in hibernate.cfg.xml like this:
+### Copy And Adjust hibernate.cfg
+Set database name, user and password in hibernate.cfg.xml like this:
 
 ````
 user@machine:/usr/local/src/oryx/oryx-editor$ cp poem-jvm/etc/hibernate.cfg.xml.example poem-jvm/etc/hibernate.cfg.xml
@@ -11,9 +10,8 @@ user@machine:/usr/local/src/oryx/oryx-editor$ vim poem-jvm/etc/hibernate.cfg.xml
     <property name="connection.username">poem</property>
     <property name="connection.password">poem</property>
 ````
-
-* Set database-access-parameters again in the build.properties file
-
+### Copy And Adjust build.properties
+Set database-access-parameters again in the build.properties file
 ````
 user@machine:/usr/local/src/oryx/oryx-editor$ cp -a build.properties.example build.properties
 user@machine:/usr/local/src/oryx/oryx-editor$ vim build.properties
@@ -24,8 +22,8 @@ user@machine:/usr/local/src/oryx/oryx-editor$ vim build.properties
     postgresql-port = 5432
     postgresql-bin-dir = /Library/PostgreSQL/8.4/bin
 ````
-
-* After the above steps, you might want to adjust your git-exclude accordingly like this:
+### (optional) Adjust git-ignore
+After the above steps, you might want to adjust your git-exclude accordingly like this:
 ````
 user@machine:/usr/local/src/oryx/oryx-editor$ vim .git/info/exclude 
   # git ls-files --others --exclude-from=.git/info/exclude
@@ -38,3 +36,9 @@ user@machine:/usr/local/src/oryx/oryx-editor$ vim .git/info/exclude
   hibernate.cfg.xml
 ````
 This way you will get a clean status on your repository, instead of git telling you about the new files you have created:
+````
+user@machine:/usr/local/src/oryx/oryx-editor$ git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+nothing to commit, working directory clean
+````
