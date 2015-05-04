@@ -22,4 +22,17 @@ git push origin master
 
 4.4 Finally use the GitHub website to create a pull-request for your branch (while using base:master select head-branch:myDevBranch). Provide a title identifying the fix/feature/change and within the description do describe how you fixed/implemented it.
 
-After this wait for your changes to get reviewed. You will probably receive according comments on your pull-request.
+After this wait for your changes to get reviewed. You will probably receive according comments on your pull-request. 
+
+Additional Note: As a maintainer one can test such pull-request as follows ...
+
+Create branch and switch to it: `git checkout -b gautamsawala-json_import_fix master`
+
+Get changes from Pull-Request: `git pull https://github.com/gautamsawala/oryx-editor.git json_import_fix`
+
+Test it. If fine, one can merge the pull-request from the command-line:
+````
+git checkout master
+git merge --no-ff gautamsawala-json_import_fix
+git push origin master
+````
