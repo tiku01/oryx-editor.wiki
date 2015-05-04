@@ -24,15 +24,18 @@ git push origin master
 
 After this wait for your changes to get reviewed. You will probably receive according comments on your pull-request. 
 
-Additional Note: As a maintainer one can test such pull-request as follows ...
+## Maintainer Notes
 
-Create branch and switch to it: `git checkout -b gautamsawala-json_import_fix master`
+As a maintainer one can test such pull-request as follows ...
 
-Get changes from Pull-Request: `git pull https://github.com/gautamsawala/oryx-editor.git json_import_fix`
+Create branch and switch to it (you can choose the name for it): `git checkout -b remoterepo-fix master`
 
-Test it. If fine, one can merge the pull-request from the command-line:
+Get changes from Pull-Request (take remote-repo and project-name from the pull-request here): `git pull https://github.com/remote-repo/project.git remote-branch`
+
+Now you have that code and may test it. If fine, one can merge the pull-request from the command-line:
 ````
 git checkout master
 git merge --no-ff gautamsawala-json_import_fix
 git push origin master
 ````
+As an alternative, the web-site provides a button to merge pull-requests.
