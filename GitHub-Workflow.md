@@ -35,7 +35,7 @@ Get changes from Pull-Request (take remote-repo and project-name from the pull-r
 Now you have that code and may test it. If fine, one can merge the pull-request from the command-line:
 ````
 git checkout master
-git merge --no-ff gautamsawala-json_import_fix
+git merge --no-ff remoterepo-fix
 git push origin master
 ````
 As an alternative, the web-site provides a button to merge pull-requests.
