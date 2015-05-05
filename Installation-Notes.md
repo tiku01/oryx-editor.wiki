@@ -87,11 +87,17 @@ user@machine:/etc/tomcat7/cert# keytool -genkey -alias tomcat -keyalg RSA
 ````
 
 ## (optional) SSL Certificates (signed by CA)
-TBD
 
-## (optional) Using created Certificates within Tomcat
+To use certificates signed by a CA, one typically needs to convert the provided certificates into the Java keystore format. Assuming one has the files host.crt and host.key this conversion is achieved like this:
+````
+user@machine:~# openssl pkcs12 -export -in host.crt -inkey host.key > host.p12
+user@machine:~# keytool -importkeystore -srckeystore host.p12 -destkeystore host.jks -srcstoretype pkcs12
+````
+These commands will ask for passwords/passphrases, which will need to be identical to work within Tomcat.
 
-To tell Tomcat to use such a generated certificate:
+## (optional) Getting Tomcat to use the Certificates
+
+To tell Tomcat to use such a certificate:
 ````
 user@machine:~# vim /etc/tomcat7/server.xml
     <Connector port="8443" protocol="org.apache.coyote.http11.Http11Protocol"
