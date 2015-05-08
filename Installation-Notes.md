@@ -1,3 +1,15 @@
+# Database and other Dependencies
+## Postgresql Configuration
+Postgres by default does not allow logins by password from the localhost. To change this so that Oryx can login:
+````
+root@machine:~# vim /etc/postgresql/9.4/main/pg_hba.conf
+[...]
+# "local" is for Unix domain socket connections only
+#local   all             all                                     peer
+local   all             all                                     md5
+[...]
+````
+
 # Getting and Preparing the Code
 After getting the source you will at least need to do following things:
 ## Copy And Adjust hibernate.cfg
