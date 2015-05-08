@@ -16,4 +16,7 @@ postgres@machine:~$ pg_dump poem > database_poem-db.psql
 Note that in this case, the user used to access that database and his privileges etc. are not saved and need to be restored manually.
 
 # Restore
-TBD
+Restoring from the files created above is easy. To restore all databases including users etc. from the pg_dumpall result, use:
+````
+postgres@machine:~$ psql -f 2015-04-29_all.psql postgres
+````
